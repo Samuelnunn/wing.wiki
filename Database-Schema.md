@@ -18,8 +18,8 @@ Schema of the SQLAlchemy database
 | updatedAt | datetime | not null |
 * unique constraint on `username`
 * unique constraint on `email`
-* SQLAlchemy `hasMany` `Posts` association
-* SQLAlchemy `hasMany` `Comments` association
+* SQLAlchemy `hasMany` `Photos` association
+* SQLAlchemy `hasMany` `Messages` association
 * SQLAlchemy `hasMany` `Likes` association
 * SQLAlchemy `hasMany` `Follows` association
 
@@ -33,20 +33,6 @@ Schema of the SQLAlchemy database
 * `postId` references `Posts` table
 * `photoKey` references `Amazon S3`
 * SQLAlchemy `belongsTo` `Posts` association
-
-
-## `Comments`
-| column name | data type | details               |
-| ----------- | --------- | --------------------- |
-| id          | integer    | not null, primary key |
-| postId      | integer    | not null, foreign key |
-| userId      | integer    | not null, foreign key |
-| content     | string       | not null |
-* `userId` references `Users` table
-* `postId` references `Posts` table
-* SQLAlchemy `belongsTo` `Users` association
-* SQLAlchemy `belongsTo` `Posts` association
-* SQLAlchemy `hasMany` `Likes` association
 
 ## `Messages`
 | column name | data type | details               |
