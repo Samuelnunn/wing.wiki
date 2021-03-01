@@ -11,7 +11,7 @@
  * User profile will display pictures, biography and Age
  * display up to 6 pictures
  * pictures show be orderable by User
- * User should be able to edit profile
+ * User should be able to edit "Bio field"
 ### 4. Matches
  * User should be able swipe and see a new potential(randomized for now)Match based on preference settings
  * User should be able to unmatch users
