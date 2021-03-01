@@ -11,7 +11,7 @@ Schema of the SQLAlchemy database
 | lastName     | string    | not null |
 | age     | int    | not null |
 | bio     | string    | not null |
-| genderIdentity    | string    | not null |
+| genderId    | string    | not null, foreign Key |
 | zipCode    | int    | not null |
 | hashedPassword | string | not null |
 | profilePhotoUrl | string |  |
@@ -19,10 +19,33 @@ Schema of the SQLAlchemy database
 | updatedAt | datetime | not null |
 * unique constraint on `username`
 * unique constraint on `email`
+* `genderId` references `Genders`
 * SQLAlchemy `hasMany` `Photos` association
 * SQLAlchemy `hasMany` `Messages` association
 * SQLAlchemy `hasMany` `Likes` association
 * SQLAlchemy `hasMany` `Matches` association
+* SQLAlchemy `manyToMany` `Ganders` association
+
+
+## `Genders`
+| column name | data type | details               |
+| ----------- | --------- | --------------------- |
+| id          | integer    | not null, primary key |
+| genderName      | string    | not null |
+* JOIN TABLE*
+* `postId` references `Posts` table
+* `photoKey` references `Amazon S3`
+* SQLAlchemy `belongsTo` `Posts` association
+
+## `GenderPreferences`
+| column name | data type | details               |
+| ----------- | --------- | --------------------- |
+| id          | integer    | not null, primary key |
+| userId     | integer    | not null, foreign key |
+| genderId   | integer    | not null, foreign key |
+* `userId` references `Users` table
+* `genderId` references `Genders`
+* SQLAlchemy `belongsTo` `Posts` association
 
 
 ## `Photos`
@@ -34,6 +57,8 @@ Schema of the SQLAlchemy database
 * `postId` references `Posts` table
 * `photoKey` references `Amazon S3`
 * SQLAlchemy `belongsTo` `Posts` association
+
+
 
 ## `Messages`
 | column name | data type | details               |
@@ -48,6 +73,16 @@ Schema of the SQLAlchemy database
  * SQLAlchemy `belongsTo` `Users` table 
 * `messageSenderId` references `Users` table 
  * SQLAlchemy `belongsTo` `Users` table
+
+## `Preferences`
+| column name | data type | details               |
+| ----------- | --------- | --------------------- |
+| id          | integer    | not null, primary key |
+| matcherId  | integer   | not null, foreign key |
+| matchedId  | integer   | not null, foreign key |
+* `matcherId` references `Users` table
+* `matchedId` references `Users` table
+* SQLAlchemy `belongsTo` `Users` association
 
 
 ## `Matches`
