@@ -6,6 +6,7 @@ Schema of the SQLAlchemy database
 | ----------- | --------- | --------------------- |
 | id          | integer    | not null, primary key |
 | username    | string    | not null, unique |
+| email    | string    | not null, unique |
 | firstName    | string    | not null |
 | lastName     | string    | not null |
 | age     | int    | not null |
