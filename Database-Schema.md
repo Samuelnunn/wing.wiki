@@ -43,7 +43,7 @@ Schema of the SQLAlchemy database
 | genderId   | integer    | not null, foreign key |
 * `userId` references `Users` table
 * `genderId` references `Genders`
-* SQLAlchemy `belongsTo` `Posts` association
+
 
 
 ## `Photos`
