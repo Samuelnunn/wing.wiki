@@ -22,7 +22,7 @@ Schema of the SQLAlchemy database
 * SQLAlchemy `hasMany` `Photos` association
 * SQLAlchemy `hasMany` `Messages` association
 * SQLAlchemy `hasMany` `Likes` association
-* SQLAlchemy `hasMany` `Follows` association
+* SQLAlchemy `hasMany` `Matches` association
 
 
 ## `Photos`
