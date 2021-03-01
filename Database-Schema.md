@@ -32,7 +32,7 @@ Schema of the SQLAlchemy database
 | ----------- | --------- | --------------------- |
 | id          | integer    | not null, primary key |
 | genderName      | string    | not null |
-* JOIN TABLE*
+* JOIN TABLE
 * SQLAlchemy `manyToMany` `Genders` and `Users` association
 
 ## `GenderPreferences`
