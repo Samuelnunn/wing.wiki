@@ -33,9 +33,7 @@ Schema of the SQLAlchemy database
 | id          | integer    | not null, primary key |
 | genderName      | string    | not null |
 * JOIN TABLE*
-* `postId` references `Posts` table
-* `photoKey` references `Amazon S3`
-* SQLAlchemy `belongsTo` `Posts` association
+* SQLAlchemy `manyToMany` `Genders` and `Users` association
 
 ## `GenderPreferences`
 | column name | data type | details               |
