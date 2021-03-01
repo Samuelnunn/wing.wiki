@@ -72,16 +72,6 @@ Schema of the SQLAlchemy database
 * `messageSenderId` references `Users` table 
  * SQLAlchemy `belongsTo` `Users` table
 
-## `Preferences`
-| column name | data type | details               |
-| ----------- | --------- | --------------------- |
-| id          | integer    | not null, primary key |
-| matcherId  | integer   | not null, foreign key |
-| matchedId  | integer   | not null, foreign key |
-* `matcherId` references `Users` table
-* `matchedId` references `Users` table
-* SQLAlchemy `belongsTo` `Users` association
-
 
 ## `Matches`
 | column name | data type | details               |
