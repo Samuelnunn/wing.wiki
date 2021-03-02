@@ -52,9 +52,9 @@ Schema of the SQLAlchemy database
 | id          | integer    | not null, primary key |
 | photoId      | integer    | not null, foreign key |
 | photoKey     | string(S3)  | not null |
-* `postId` references `Posts` table
+* `photoId` references `Users` table
 * `photoKey` references `Amazon S3`
-* SQLAlchemy `belongsTo` `Posts` association
+* SQLAlchemy `belongsTo` `Users` association
 
 
 
