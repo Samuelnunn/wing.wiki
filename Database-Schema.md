@@ -64,7 +64,7 @@ Schema of the SQLAlchemy database
 | id          | integer    | not null, primary key |
 | read   | boolean    | not null |
 | content  | string    | not null |
-| userId      | integer    | not null, foreign key |
+| recipientId      | integer    | not null, foreign key |
 | messageSenderId   | integer    | not null, foreign key |
 
 * `userId` references `Users` table
