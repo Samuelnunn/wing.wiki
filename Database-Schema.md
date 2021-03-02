@@ -66,7 +66,7 @@ Schema of the SQLAlchemy database
 | content  | string    | not null |
 | userId      | integer    | not null, foreign key |
 | messageSenderId   | integer    | not null, foreign key |
-| content  | string    | not null |
+
 * `userId` references `Users` table
  * SQLAlchemy `belongsTo` `Users` table 
 * `messageSenderId` references `Users` table 
