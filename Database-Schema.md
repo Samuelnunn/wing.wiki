@@ -50,7 +50,7 @@ Schema of the SQLAlchemy database
 | column name | data type | details               |
 | ----------- | --------- | --------------------- |
 | id          | integer    | not null, primary key |
-| photoId      | integer    | not null, foreign key |
+| photoPosterId      | integer    | not null, foreign key |
 | photoKey     | string(S3)  | not null |
 * `photoId` references `Users` table
 * `photoKey` references `Amazon S3`
