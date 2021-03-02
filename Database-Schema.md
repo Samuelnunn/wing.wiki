@@ -24,7 +24,7 @@ Schema of the SQLAlchemy database
 * SQLAlchemy `hasMany` `Messages` association
 * SQLAlchemy `hasMany` `Likes` association
 * SQLAlchemy `hasMany` `Matches` association
-* SQLAlchemy `manyToMany` `Ganders` association
+* SQLAlchemy `manyToMany` `Genders` association, through `GenderPreferences`
 
 
 ## `Genders`
