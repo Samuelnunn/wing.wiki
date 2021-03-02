@@ -206,7 +206,7 @@ As a logged-in user, I want to logout via a button on the navigation bar, so tha
 
 # Matches
 
-As a logged-in user, want to land of a random potential match to begin swiping
+As a logged-in user, I want to be able to traverse through other user profiles to find my friend a match
 
 ## Questions
  * What routes will be used for potential matches?
@@ -220,9 +220,9 @@ As a logged-in user, want to land of a random potential match to begin swiping
     * Bio
  * What Happens if other user has matched the current user?
     * A message chat bubble is bought up (Maybe a modal?)
-    * User will be able to exit and redirected to another /matches/:id route
+    * User will be able to exit chat and be redirected to another /matches/:id route
  * What Happens if other user has *NOT* matched the current user?
-    * redirected to another match 
+    * Another match is presented
  * Will users be able to see a list of matches to message?
     * Yes indeed!
 
@@ -237,37 +237,34 @@ As a logged-in user, want to land of a random potential match to begin swiping
  3. Given that I'm a logged-in user and
     * When I'm on the `/matches/:id` route
     * Then I will see a match/skip other users
- 4. When I try to submit the form without providing an image
-    * Then I will see an error message at the top of the form that displays `Please provide an Image`
- 5. When I try to submit the form without providing an acceptable image type
-    * Then I will see an error message at the top of the form that displays `Please select an approved image type`
- 5. When I try to submit the form without providing a Bio
-    * Then I will see an error message at the top of the form that displays `Please provide text `
- 6. When I fill out the form and it is successfully submitted
-    * Then I will be redirected to the `/matches/:id` route
+
 
 # Filtering preferences
 
 As a logged-in user, I want to be search by preferences and distances
 ## Questions
  * Where will I able able to filter from?
-    * Users will be able to filter from /matches/:id route
-    * Users will be able to filter from /users/:id
-* Will Users be able to see anyone other than preferences
- * no
+    * Users will be able to filter preferences from /users/:id
+* What Will I filter by? 
+    * Distance (miles), and gender preference
 
-
+## Acceptance Criteria
+1. **Given** that im a logged-in user
+    * When I'm on the `/users/:id` route, I should be able to specify a maximum search distance
+    * I should be able to select as many gender preferences to search by as I like
+    * I should be able to edit my preference list
 # Messages
 As a logged-in user, I want to be able to message matched Users
 
 ## Questions
  * What routes will be used for messaging?
-    * The `/messages` route will be used for messaging users
+    * The `/messages/:id` route will be used for messaging users
  * Will users be able to message users multiple times?
     * As many as they'd like!
  * Will users be able to delete a message?
     * No! Once it is sent it is sent! 
-
+ * Will users be able to delete a message?
+    * No! Once it is sent it is sent! 
 
 
 
