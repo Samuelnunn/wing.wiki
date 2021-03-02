@@ -189,14 +189,14 @@ As a logged-in user, I want to logout via a button on the navigation bar, so tha
 
 - where will the user redirect after logging out?
 
-  - redirect to the root '/' route as an unathorized user
+  - redirect to the root '/' route as an unauthorized user
 
 ## Logout Acceptance Criteria
 
 1. **Given** that im a logged-in user
 
    - **When** I hit the logout button
-   - **Then** the server will activate the '/logout' path and redirect to home page as unathorized user
+   - **Then** the server will activate the '/logout' path and redirect to home page as unauthorized user
 
 2. **Given** that im a logged-in user
 
@@ -204,130 +204,81 @@ As a logged-in user, I want to logout via a button on the navigation bar, so tha
    - **Then** the server will redirect to the root '/' route
 
 
-# Posts
+# Matches
 
-As a logged-in user, I want to be able to post images(/videos) with captions to the website via a form.
+As a logged-in user, want to land of a random potential match to begin swiping
 
 ## Questions
- * What routes will be used for posting?
-    * The `/posts/new` route will be used for posting
-    * (Maybe a modal on `/posts`, if we have time)
- * Will the user be able to tag other users in a new post?
-    * (Maybe)
- * What content will the post display?
-    * The post will display a snippet of comments
-    * (Tags)
-    * Number of likes
-    * Profile picture and username
- * What is required for a user to post?
-    * Users must be logged in to post
-    * Users must have a caption for each new post
-    * Users must upload a valid picture(/video) file for each new post
- * Will users be able to upload multiple pictures(/videos) for new posts?
-    * Users will be able to upload multiple pictures(/videos), up to 4, at once for a new post
-    * Users will have one caption for a set of pictures(/videos) in a new post
+ * What routes will be used for potential matches?
+    * The `/matches/:id` route will be used for posting
+ * Will the user be able skip or match?
+    * yes
+ * What content will the match display?
+    * "Swipe-able" pictures
+    * Distance
+    * Age
+    * Bio
+ * What Happens if other user has matched the current user?
+    * A message chat bubble is bought up (Maybe a modal?)
+    * User will be able to exit and redirected to another /matches/:id route
+ * What Happens if other user has *NOT* matched the current user?
+    * redirected to another match 
+ * Will users be able to see a list of matches to message?
+    * Yes indeed!
+
 
 ## Acceptance Criteria
  1. Given that I'm a logged-out user and
     * When I'm on the `/` route
     * Then there will be a landing page that will direct logged-out users to a login or signup form
  2. Given that I'm a logged-out user and
-    * When I'm on the `/posts/new` route
-    * Then I will receive an error that notifies me that I need to be logged in to post
-    * And I will be redirected to the `/login` route
+    * When I'm on the `/matches/:id` route
+    *  I will be redirected to the `/login` route
  3. Given that I'm a logged-in user and
-    * When I'm on the `/posts/new` route
-    * Then I will see a form that allows me to create a new post
+    * When I'm on the `/matches/:id` route
+    * Then I will see a match/skip other users
  4. When I try to submit the form without providing an image
-    * Then I will see an error message at the top of the form that displays `Please provide an image your post`
+    * Then I will see an error message at the top of the form that displays `Please provide an Image`
  5. When I try to submit the form without providing an acceptable image type
     * Then I will see an error message at the top of the form that displays `Please select an approved image type`
- 6. When I try to submit the form with more than 4 appended images
-    * Then I will see an error message at the top of the form that displays `Maximum of 4 images allowed`
- 7. When I fill out the form and it is successfully submitted
-    * Then I will be redirected to the `/users/:id/posts` route
+ 5. When I try to submit the form without providing a Bio
+    * Then I will see an error message at the top of the form that displays `Please provide text `
+ 6. When I fill out the form and it is successfully submitted
+    * Then I will be redirected to the `/matches/:id` route
 
-# Commenting on posts
+# Filtering preferences
 
-As a logged-in user, I want to be able to comment on my own and other users' posts.
+As a logged-in user, I want to be search by preferences and distances
+## Questions
+ * Where will I able able to filter from?
+    * Users will be able to filter from /matches/:id route
+    * Users will be able to filter from /users/:id
+* Will Users be able to see anyone other than preferences
+ * no
+
+
+# Messages
+As a logged-in user, I want to be able to message matched Users
 
 ## Questions
- * What routes will be used for commenting?
-    * The `/comments` route will be used for commenting
- * Will users be prevented from commenting on certain posts?
-    * Users will be able to comment on any post
- * Will users be able to comment an unlimited number of times?
-    * Users will not be limited to a certain number of comments
- * Will users be able to post comments that are not text-only?
-    * Users will only be able to comment with text, (tags), (emojis)
- * Will users be able to comment on their own posts?
-    * Users will be able to comment on their own posts
- * Will users be able to update their comments?
-    * Users will be able to delete their comments, (but not edit)
+ * What routes will be used for messaging?
+    * The `/messages` route will be used for messaging users
+ * Will users be able to message users multiple times?
+    * As many as they'd like!
+ * Will users be able to delete a message?
+    * No! Once it is sent it is sent! 
 
-## Acceptance Criteria
- 1. Given that I'm a logged-out user and
-    * When I'm on the `/posts/:id` route
-    * Then I will receive an error that notifies me that I need to be logged in to view the post
-    * And I will be redirected to the `/login` route
- 2. Given that I'm a logged-in user and
-    * When I'm on the `/posts/:id` route
-    * Then I will see an input field below the post where I can fill out the content for a new comment
-    * And I will see a `Post` button that, when clicked, will append my new comment to the list of existing comments on the post
- 3. When the input field is empty
-    * Then the `Post` button will be disabled
- 4. Given that I'm a logged-in user and
-    * I have an existing comment on the post
-    * Then I will see a `Delete` button that, when clicked, will remove the comment from the post's comments section
- 5. Given that I'm a logged-in user 
-    * Then I will be able to see all of the comments associated with a specific post and the users who posted those comments
-      * Include user's username and profile photo with comment
 
-# Like photos and comments
 
-As a logged-in user, I want to be able to like posts and comments.
 
+# Photos
+
+As a logged-in user, I want to be able to add up to 6 photos to my profile, in and order I'd like
 ## Questions
- * What routes will be used for liking posts and comments?
-    * The `/likes` route will be used for liking posts and comments
-       * Columns: id, c_or_p, c/p_id, liker_id
- * Will users be able to like multiple times on the same post or comment?
-    * Users will be able to like each unique post or comment once
- * Will users be able to unlike a post or comment that has been liked before?
-    * Users will be able to unlike any post or comment that they have already liked
-
-## Acceptance Criteria
- 1. Given that I'm a logged-in user and
-    * I am on the `/posts/:id` route or the `/` route
-    * I will see a heart icon under each post, and next to each comment, that, when clicked, will turn red and trigger a POST request to the `Likes` table
- 2. When I have already liked a post or comment
-    * Then the red heart icon, when clicked, will turn the heart gray and trigger a DELETE request to the `Likes` table
- 3. Given that I'm a logged-in user
-    * I will be able to see the total number of `Likes` underneath each post and next to each comment
-
-
-# Follows/feed
-
-As a logged-in user, I want to be able to follow other users and see their posts on my feed on the homepage.
-
-## Questions
- * What routes will be used for a user's feed?
-    * The `/` route will be used for each users' feeds
- * What routes will be used for new follows?
-    * The `/follows` route will be used to handle new follows
- * What order will the users' posts be displayed?
-    * The users' posts will be ordered by most recent
- * Will users be able to change the order by which they view posts?
-    * (Users will be able to sort posts by number of likes)
- * Will users be able to follow other users?
-    * Users will be able to follow other users if that user is not currently being followed
- * Will users be able to view their followers?
-    * Users will be able to view all other users that are currently followers
-       * The `/user/:id/followers` route will be used to view all of a particular user's followers
- * Will users be required to accept follow request?
-    * Users will not be required to accept new follow requests
- * Will users be able to unfollow other users?
-    * Users will be able to unfollow other users if that user is currently being followed
+ * What routes will be used for a user's photos?
+    * The `/users/:id/` route will be used
+ * What order will the users' photos be displayed?
+    * any order order the user wants
 
 ## Acceptance Criteria
  1. Given that I'm a logged-in user and
@@ -346,25 +297,3 @@ As a logged-in user, I want to be able to follow other users and see their posts
     * Then I will see a blue `Following` button that, when clicked, will redirect me to the `/users/:id/following` route
     * And show a list of all users followed
  
-
-# Search for users (and tags)
-
-As a logged-in user, I want to be able to search for other users (and posts related to a tag)
-
-## Questions
- * What routes will be used for searching?
-    * The `/search?=` route will be used to search for other users (and tags)
- * What will users see after a search query?
-    * Users will see only a username, profile picture
- * What will happen if you search for a user that does not exist?
-    * Users will see a message that states, `User not found`
- * How will users be able to search for other users?
-    * Users will search for other users by username
-
-## Acceptance Criteria
- 1. Given that I'm a logged-in user and
-    * When I'm on the `/` route
-    * Then I will see a search bar at the top of the page that I can fill out with a search term
-    * And when I press `Enter`, I will be redirected to the `/search?=` route
- 2. When I'm on the `/search?=` route
-    * Then I will see a list of all users with usernames that match the search query
