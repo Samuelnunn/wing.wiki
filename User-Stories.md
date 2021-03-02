@@ -279,18 +279,7 @@ As a logged-in user, I want to be able to add up to 6 photos to my profile, in a
 
 ## Acceptance Criteria
  1. Given that I'm a logged-in user and
-    * When I'm on the `/` route
-    * Then there will be a personalized feed including posts from followed users
- 2. When I'm on another user's profile page
-    * Then I will see a `Follow` button near the top of the page that, when clicked, will send a POST request to the `Follows` table
-    * And the `Follow` button will turn gray and be renamed to `Unfollow`, indicating that I have followed the user
- 3. When I have already followed another user
-    * Then the gray `Unfollow` button will, when clicked, turn blue and be renamed to `Follow`
-    * And send a DELETE request to the `Follows` table 
- 4. When I'm on a user's profile page
-    * Then I will see a blue `Followers` button that, when clicked, will redirect me to the `/users/:id/followers` route
-    * And show a list of all followers
- 5. When I'm on a user's profile page
-    * Then I will see a blue `Following` button that, when clicked, will redirect me to the `/users/:id/following` route
-    * And show a list of all users followed
- 
+    * When I'm on the `/users/:id/photos` route
+    * Then I will be able to upload/delete/re-order photos
+ 2. When I'm on a potential matches page
+   * Then I should be able to cycle through their photos
