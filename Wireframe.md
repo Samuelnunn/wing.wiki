@@ -1,1 +1,1 @@
-![](Wirefame.png)
+![](file:///C:/Users/samue/OneDrive/Pictures/Wireframe.png)
