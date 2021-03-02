@@ -1,1 +1,1 @@
-[[Wirefame.png]]
+![](Wirefame.png)
